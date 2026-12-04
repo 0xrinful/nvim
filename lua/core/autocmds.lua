@@ -70,11 +70,46 @@ autocmd("FileType", {
   end,
 })
 
+local available, installed
+local installing = {}
 autocmd("FileType", {
-  callback = function()
-    pcall(vim.treesitter.start)
-    -- Enable treesitter-based indentation
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  callback = function(args)
+    if vim.bo[args.buf].buftype ~= "" then
+      return
+    end
+
+    local lang = vim.treesitter.language.get_lang(args.match)
+    if not lang then
+      return
+    end
+
+    if pcall(vim.treesitter.start, args.buf, lang) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      return
+    end
+
+    if not available then
+      local ts = require("nvim-treesitter")
+      available, installed = {}, {}
+      for _, l in ipairs(ts.get_available()) do
+        available[l] = true
+      end
+      for _, l in ipairs(ts.get_installed()) do
+        installed[l] = true
+      end
+    end
+
+    if available[lang] and not installed[lang] and not installing[lang] then
+      installing[lang] = true
+      require("nvim-treesitter").install(lang):await(function()
+        installing[lang] = nil
+        installed[lang] = true
+        if vim.api.nvim_buf_is_valid(args.buf) then
+          pcall(vim.treesitter.start, args.buf, lang)
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end)
+    end
   end,
 })
 
