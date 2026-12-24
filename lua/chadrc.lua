@@ -7,6 +7,7 @@ M.base46 = {
 
   hl_add = {
     NotificationInfo = { fg = "#80A0FF", bg = "#1F2335" },
+    TabLineFill = { link = "TabLine" },
   },
   integrations = { "rainbowdelimiters", "dap", "grug_far" },
 }
