@@ -104,4 +104,32 @@ return {
   jdtls = {},
 
   asm_lsp = {},
+
+  rust_analyzer = {
+    settings = {
+      ["rust-analyzer"] = {
+        checkOnSave = true,
+
+        check = {
+          command = "clippy",
+        },
+
+        cargo = {
+          buildScripts = {
+            enable = true,
+          },
+        },
+
+        procMacro = {
+          enable = true,
+        },
+
+        completion = {
+          autoimport = {
+            enable = true,
+          },
+        },
+      },
+    },
+  },
 }

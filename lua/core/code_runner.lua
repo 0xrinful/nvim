@@ -37,6 +37,7 @@ local templates = {
   javascript = "node %s",
   cs = "dotnet run",
   html = "live-server --open=%s --no-css-inject",
+  rust = "cargo run",
 }
 
 M.run = function()

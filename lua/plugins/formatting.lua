@@ -17,6 +17,7 @@ local opts = {
     sql = { "sql_formatter" },
     mysql = { "sql_formatter" },
     templ = { "templ" },
+    rust = { "rustfmt" },
   },
 
   format_on_save = function(bufnr)
